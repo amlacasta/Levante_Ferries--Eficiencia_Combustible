@@ -187,6 +187,14 @@ El simulador HTML aplica una aproximación cúbica de la potencia de propulsión
 
 ![Relación entre velocidad y resultados](outputs/figures/speed_tradeoff.png)
 
+### 8.1. Fuel Hedging & Risk Management
+
+El dashboard incorpora un módulo de cobertura financiera por ruta o flota, con volumen previsto basado en las toneladas del caso 2026 y precio físico compartido con el simulador de viaje. Permite comparar swap, call y collar, variar cobertura, prima, consumo y riesgo de base, y consultar cinco escenarios de estrés de precios.
+
+Volumen contratado = volumen previsto × cobertura. Índice financiero = precio físico − base. Coste neto = consumo efectivo × precio físico − liquidación financiera + costes de contratación. La liquidación por tonelada cubierta es índice − fijo (swap), máximo(índice − techo, 0) (call), o máximo(índice − techo, 0) − máximo(suelo − índice, 0) (collar).
+
+El margen económico ajustado sustituye el coste histórico de combustible por el coste neto simulado y mantiene las demás partidas constantes. No equivale necesariamente al EBITDA contable. La alerta de sobrecobertura compara volumen contratado con consumo efectivo. No se modelan garantías, vencimientos, tipos de combustible ni contabilidad de coberturas. Los precios son hipótesis sintéticas.
+
 ## 9. Estructura del repositorio
 
 | Carpeta o archivo | Contenido |
